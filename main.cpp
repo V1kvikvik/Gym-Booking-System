@@ -18,7 +18,9 @@ int read_int(const string &prompt) {
   while (true) {
     print("{}", prompt);
     string data;
-    getline(cin, data);
+    if (!getline(cin, data)){
+        throw runtime_error("input closed");
+    }
     try {
       size_t pos{};
       int value{stoi(data, &pos)};
@@ -33,7 +35,9 @@ int read_int(const string &prompt) {
 string read_string(const string &prompt) {
   print("{}", prompt);
   string data;
-  getline(cin, data);
+  if (!getline(cin, data)){
+        throw runtime_error("input closed");
+  }
   return data;
 }
 
@@ -151,9 +155,13 @@ public:
                 if(parts.size() > 4 || parts.size() < 3){
                     throw invalid_argument("incorrect amount of parts in a line");
                 }
-                int capacity = stoi(parts[2]);
-                if(){
-                    
+                int capacity{};
+                try {
+                    size_t pos{};
+                    capacity = stoi(parts[2], &pos);
+                    if (pos != parts[2].size()) throw invalid_argument("");
+                } catch (const exception&) {
+                    throw invalid_argument("capacity '" + parts[2] + "' is not a number");
                 }
                 addSession(parts[0], parts[1], capacity);
                 try{
@@ -199,7 +207,7 @@ public:
 int main() {
     try {
         Gym gym;
-        gym.load("sessions.csv");
+        gym.load("Group2_sessions.csv");
 
         while (true) {
             println("\n1. List sessions\n2. Add session\n3. Book a place\n"
@@ -209,7 +217,7 @@ int main() {
 
             try {
                 if (option == 0) {
-                    gym.save("sessions.csv");
+                    gym.save("Group2_sessions.csv");
                     println("Saved");
                     return 0;
                 } else if(option == 1){
@@ -234,11 +242,15 @@ int main() {
                     println("Booking cancelled");
                 } else if (option == 5){
                     string m = read_string("Member: ");
-                    for(const auto& session: gym.bookedBy(m)){
+                    auto booked = gym.bookedBy(m);
+                    if (booked.empty()){
+                        println("No bookings for {}", m);
+                    }
+                    for(const auto& session: booked){
                         println("{}", session.name);
                     }
                 } else if (option == 6){
-                    gym.save("sessions.csv");
+                    gym.save("Group2_sessions.csv");
                     println("Saved");
                 }
                 else {  
