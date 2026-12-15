@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Spinning Monday",
+    "day": "Monday",
+    "capacity": 3,
+    "members": ["Ana", "Luis", "Marta"]
+  },
+  {
+    "name": "Yoga Tuesday",
+    "day": "Tuesday",
+    "capacity": 10,
+    "members": ["Sofia", "Pablo"]
+  },
+  {
+    "name": "Pilates Wednesday",
+    "day": "Wednesday",
+    "capacity": 8,
+    "members": []
+  },
+  {
+    "name": "CrossFit Thursday",
+    "day": "Thursday",
+    "capacity": 12,
+    "members": ["Ana", "Pablo", "Carlos"]
+  },
+  {
+    "name": "Stretching Saturday",
+    "day": "Saturday",
+    "capacity": 6,
+    "members": ["Luis"]
+  },
+  {
+    "name": "HIIT Sunday",
+    "day": "Sunday",
+    "capacity": 15,
+    "members": []
+  }
+]
